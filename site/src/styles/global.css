@@ -113,6 +113,10 @@
     @apply text-muted hover:text-ink aria-selected:border-ink aria-selected:text-ink min-h-11 border-b border-transparent px-3 aria-selected:font-semibold sm:px-4;
   }
 
+  .tab-small {
+    @apply text-small aria-selected:font-normal px-2;
+  }
+
   /* Screens keep their own proportions. Nothing here may crop one. */
   .shot {
     @apply block;

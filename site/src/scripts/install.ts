@@ -16,23 +16,29 @@ async function copy(text: string) {
 }
 
 for (const root of document.querySelectorAll<HTMLElement>("[data-tabs]")) {
-  const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-  const select = (tab: HTMLButtonElement) => {
-    for (const t of tabs) {
-      const on = t === tab;
-      t.setAttribute("aria-selected", String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on;
-    }
-    tab.focus();
-  };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => select(tab));
-    tab.addEventListener("keydown", (event) => {
-      const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
-      if (step) select(tabs[(i + step + tabs.length) % tabs.length]);
+  for (const list of root.querySelectorAll('[role="tablist"]')) {
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (tab: HTMLButtonElement) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")!)!.hidden = !on;
+      }
+      // The agent tabs only belong to the terminal commands.
+      for (const other of root.querySelectorAll<HTMLElement>("[data-shown-with]")) {
+        other.hidden = document.getElementById(other.dataset.shownWith!)!.hidden;
+      }
+      tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => select(tab));
+      tab.addEventListener("keydown", (event) => {
+        const step = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+        if (step) select(tabs[(i + step + tabs.length) % tabs.length]);
+      });
     });
-  });
+  }
 
   const status = root.querySelector<HTMLElement>("[data-copy-status]")!;
   for (const button of root.querySelectorAll<HTMLButtonElement>("[data-copy]")) {

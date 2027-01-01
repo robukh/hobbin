@@ -1,0 +1,20 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  lines: { text: string; label: string }[];
+}
+const { lines } = Astro.props;
+---
+
+<div data-theme="dark" class="bg-surface text-ink rounded-lg py-5.25 pr-3 pl-6 max-sm:pr-2">
+  {lines.map(({ text, label }) => (
+    <div class="flex items-start gap-4 not-first:mt-4.5 max-sm:gap-2">
+      <code class="text-code min-w-0 flex-1 font-mono wrap-break-word">{text}</code>
+      <!-- The margins shrink the 44px button to one line of text, so its icon sits on the first line. -->
+      <button type="button" data-copy={text} aria-label={label} class="icon-button group text-code my-[calc((1lh-2.75rem)/2)]">
+        <Icon name="copy" class="group-data-copied:hidden" /><Icon name="check" class="hidden group-data-copied:block" />
+      </button>
+    </div>
+  ))}
+</div>

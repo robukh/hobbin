@@ -1,24 +1,39 @@
 ---
-import Icon from "./Icon.astro";
-import { INSTALL } from "../lib/site";
+import CodeBlock from "./CodeBlock.astro";
+import { INSTALL, PROMPT } from "../lib/site";
+
+const MODES = [
+  { id: "prompt", label: "Prompt" },
+  { id: "terminal", label: "Terminal" },
+];
+const FIGMA = "For work in Figma, also connect Figma's official MCP server.";
 ---
 
 <div data-tabs class="flex max-w-180 flex-col gap-4">
-  <div role="tablist" aria-label="Your agent" class="flex">
-    {INSTALL.map((t, i) => <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} class="tab">{t.label}</button>)}
-  </div>
-  {INSTALL.map((t, i) => (
-    <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0} data-theme="dark" class="bg-surface text-ink rounded-lg py-4 pr-3 pl-6 sm:py-3">
-      {t.commands.map((c) => (
-        <div class="flex items-center gap-4 not-first:mt-4 sm:not-first:mt-0">
-          <code class="text-code min-w-0 flex-1 font-mono wrap-break-word">{c}</code>
-          <button type="button" data-copy={c} aria-label={`Copy: ${c}`} class="icon-button group">
-            <Icon name="copy" class="group-data-copied:hidden" /><Icon name="check" class="hidden group-data-copied:block" />
-          </button>
-        </div>
+  <!-- Both tab lists share one row, so the block below stays put when they change. -->
+  <div class="flex flex-wrap justify-between">
+    <div role="tablist" aria-label="How to install" class="flex">
+      {MODES.map((m, i) => <button type="button" role="tab" id={`tab-${m.id}`} aria-controls={`panel-${m.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} class="tab max-sm:px-2">{m.label}</button>)}
+    </div>
+    <div role="tablist" aria-label="Your agent" data-shown-with="panel-terminal" hidden class="flex [&[hidden]]:hidden">
+      {INSTALL.map((t, i) => (
+        <button type="button" role="tab" id={`tab-${t.id}`} aria-controls={`panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} class="tab tab-small">
+          <span class="sm:hidden">{t.short}</span><span class="max-sm:hidden">{t.label}</span>
+        </button>
       ))}
     </div>
-  ))}
-  <p class="text-small text-muted">Run these in your terminal, one after the other. For work in Figma, also connect Figma's official MCP server.</p>
+  </div>
+  <div role="tabpanel" id="panel-prompt" aria-labelledby="tab-prompt" class="flex flex-col gap-4 [&[hidden]]:hidden">
+    <CodeBlock lines={[{ text: PROMPT, label: "Copy the prompt" }]} />
+    <p class="text-small text-muted">Open your project in your coding agent and paste this. {FIGMA}</p>
+  </div>
+  <div role="tabpanel" id="panel-terminal" aria-labelledby="tab-terminal" hidden class="flex flex-col gap-4 [&[hidden]]:hidden">
+    {INSTALL.map((t, i) => (
+      <div role="tabpanel" id={`panel-${t.id}`} aria-labelledby={`tab-${t.id}`} hidden={i !== 0}>
+        <CodeBlock lines={t.commands.map((c) => ({ text: c, label: `Copy: ${c}` }))} />
+      </div>
+    ))}
+    <p class="text-small text-muted">Run these in your terminal, one after the other. {FIGMA}</p>
+  </div>
   <p role="status" data-copy-status class="text-small sr-only data-failed:not-sr-only"></p>
 </div>
