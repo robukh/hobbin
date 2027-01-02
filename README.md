@@ -24,7 +24,13 @@ codex plugin marketplace add robukh/hobbin
 codex plugin add hobbin@hobbin
 ```
 
-**OpenCode, Cursor, Copilot, Gemini CLI and others**
+**OpenCode** 2
+
+```bash
+opencode plugin add github:robukh/hobbin
+```
+
+**Cursor, Copilot, Gemini CLI, OpenCode 1 and others**
 
 ```bash
 npx skills add robukh/hobbin --skill hobbin
@@ -42,7 +48,7 @@ Ask in plain words:
 - "Help me design a phone app for my running club."
 - "Design the settings screen in Figma."
 
-Or run a command. In Codex, write `$hobbin` instead of `/hobbin`. In OpenCode, write `@hobbin`.
+Or run a command. In Codex, write `$hobbin` instead of `/hobbin`.
 
 | Command | What it does |
 |---|---|
@@ -78,7 +84,7 @@ Only needed for work in Figma. Connect [Figma's official MCP server](https://dev
 |---|---|
 | Claude Code | `claude plugin install figma@claude-plugins-official` |
 | Codex | `codex mcp add figma --url https://mcp.figma.com/mcp`, then `codex mcp login figma` |
-| OpenCode | `opencode mcp add figma --url https://mcp.figma.com/mcp`, then sign in with `/mcps` |
+| OpenCode | `opencode mcp add figma --global --url https://mcp.figma.com/mcp`, then `opencode mcp auth figma` |
 | Cursor | `/add-plugin figma` in the chat |
 | VS Code with Copilot | `MCP: Add Server`, HTTP, `https://mcp.figma.com/mcp` |
 | Gemini CLI | `gemini extensions install https://github.com/figma/mcp-server-guide`, then `/mcp auth figma` |
@@ -89,11 +95,12 @@ Only needed for work in Figma. Connect [Figma's official MCP server](https://dev
 |---|---|
 | Claude Code | `claude plugin marketplace update hobbin`, then `claude plugin update hobbin@hobbin`, then restart |
 | Codex plugin | `codex plugin marketplace upgrade hobbin`, then `codex plugin add hobbin@hobbin` |
+| OpenCode plugin | `opencode plugin update` |
 | `npx skills` | `npx skills update` |
 
 - If `/hobbin` behaves like an older version, look for a second copy in `.claude/skills/`, `.agents/skills/` or your home folder, and remove it.
 - Codex shows its model only skill names by default, so say "hobbin" in your request.
-- For a `/hobbin` command in OpenCode, copy [opencode/commands/hobbin.md](opencode/commands/hobbin.md) to `.opencode/commands/`.
+- The OpenCode plugin brings the `/hobbin` command. With `npx skills`, write `@hobbin`, or copy [opencode/commands/hobbin.md](opencode/commands/hobbin.md) to `.opencode/commands/`.
 
 ### From figma-suite
 

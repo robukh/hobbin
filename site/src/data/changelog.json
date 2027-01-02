@@ -2,6 +2,22 @@
   "about": "Short release notes for the website, newest first. The full notes are in CHANGELOG.md.",
   "releases": [
     {
+      "version": "3.2",
+      "date": "January 2027",
+      "summary": "A plugin for OpenCode.",
+      "groups": [
+        {
+          "name": "Added",
+          "items": [
+            {
+              "title": "One command in OpenCode",
+              "text": "OpenCode 2 installs the skill and the /hobbin command as a plugin."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "3.1",
       "date": "December 2026",
       "summary": "Hobbin helps wherever UI is made, with or without Figma.",

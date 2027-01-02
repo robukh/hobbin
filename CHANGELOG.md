@@ -2,6 +2,17 @@
 
 All notable changes to Hobbin, called `figma-suite` before 3.0.0.
 
+## 3.2.0
+
+### Added
+
+- **A plugin for OpenCode 2.** `opencode plugin add github:robukh/hobbin` installs the skill and the `/hobbin` command in one step, and `opencode plugin update` updates them. OpenCode 1 keeps using `npx skills`.
+
+### Changed
+
+- The skill names OpenCode's question and subagent tools, and how Figma's tools are called there.
+- The README's Figma command for OpenCode adds the server for every project, not only the current one.
+
 ## 3.1.2
 
 ### Changed

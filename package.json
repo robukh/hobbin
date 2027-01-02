@@ -1,0 +1,16 @@
+{
+  "name": "hobbin",
+  "version": "3.2.0",
+  "description": "Hobbin, a design skill for AI agents, as an OpenCode plugin",
+  "license": "MPL-2.0",
+  "repository": "github:robukh/hobbin",
+  "exports": {
+    ".": "./opencode/plugin.mjs"
+  },
+  "files": [
+    ".claude-plugin/plugin.json",
+    "opencode",
+    "skills/hobbin",
+    "!skills/hobbin/evals"
+  ]
+}

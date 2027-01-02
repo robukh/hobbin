@@ -13,7 +13,8 @@ skills/hobbin/     what gets installed
 tests/             tests for the scripts
 evals/             every eval round, and the report that shows them
 site/              hobbin.design
-opencode/          optional OpenCode command
+opencode/          the OpenCode plugin, and a command file for installs without it
+package.json       what OpenCode installs; no dependencies
 ```
 
 ## Tests
@@ -36,7 +37,7 @@ After editing `slop-scan.js`, run `node skills/hobbin/scripts/build-slop-scan-mi
 
 ## Releases
 
-Users get a change only when `version` in `.claude-plugin/plugin.json` goes up. Add the release to `CHANGELOG.md` and `site/src/data/changelog.json`, and tag it.
+Users get a change only when `version` in `.claude-plugin/plugin.json` goes up. Give `package.json` the same version. Add the release to `CHANGELOG.md` and `site/src/data/changelog.json`, and tag it.
 
 ## Comparing an app with its design
 

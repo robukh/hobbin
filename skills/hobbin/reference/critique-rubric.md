@@ -6,7 +6,7 @@ An independent review of a finished screen, used by `design` (step 4) and `audit
 
 ## Running it
 
-1. Start a fresh subagent (for example `Agent` in Claude Code) with the brief below filled in. Give it the user's request, the platform and mode, the path to DESIGN.md, and where to see the screen: screenshots, a running address, or the `fileKey` and `nodeId`s. Do not give it your reasoning, the scan output or a summary of what you built.
+1. Start a fresh subagent (for example `Agent` in Claude Code, `subagent` in OpenCode) with the brief below filled in. Give it the user's request, the platform and mode, the path to DESIGN.md, and where to see the screen: screenshots, a running address, or the `fileKey` and `nodeId`s. Do not give it your reasoning, the scan output or a summary of what you built.
 2. No subagent tool? Do the same review yourself: re-read only the brief, take new screenshots, answer every check in writing, and say in the report that the review was not independent.
 3. After fixes, ask the same critic whether the new version is better than the previous one, and why.
 

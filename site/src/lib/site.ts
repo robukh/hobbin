@@ -11,6 +11,7 @@ export const PROMPT =
 export const INSTALL = [
   { id: "claude", label: "Claude Code", short: "Claude", commands: ["claude plugin marketplace add robukh/hobbin", "claude plugin install hobbin@hobbin"] },
   { id: "codex", label: "Codex", short: "Codex", commands: ["codex plugin marketplace add robukh/hobbin", "codex plugin add hobbin@hobbin"] },
+  { id: "opencode", label: "OpenCode", short: "OpenCode", commands: ["opencode plugin add github:robukh/hobbin"] },
   { id: "other", label: "Other agents", short: "Other", commands: ["npx skills add robukh/hobbin --skill hobbin"] },
 ];
 // What people ask for in plain words, then the commands. Every command is in the README.
